@@ -1,4 +1,4 @@
-name: Pubblica Relaj su GitHub Pages
+name: Deploy Relaj
 on:
   push:
     branches: [main]
@@ -17,14 +17,10 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Scarica il repository
-        uses: actions/checkout@v4
-      - name: Configura GitHub Pages
-        uses: actions/configure-pages@v5
-      - name: Prepara i file del sito
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
         with:
           path: .
-      - name: Pubblica il sito
-        id: deployment
+      - id: deployment
         uses: actions/deploy-pages@v4
